@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio FitLife</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">🏋️ FitLife Gym</h1>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#membresias">Membresías</a></li>
+                    <li><a href="#miembros">Miembros</a></li>
+                    <li><a href="#pagos">Pagos</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Inicio -->
+        <section id="inicio" class="section active">
+            <div class="container">
+                <h2>Bienvenido al Sistema del Gimnasio</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Miembros</h3>
+                        <p id="total-miembros">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Membresías Activas</h3>
+                        <p id="membresias-activas">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Ingresos del Mes</h3>
+                        <p id="ingresos-mes">$0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Membresías -->
+        <section id="membresias" class="section">
+            <div class="container">
+                <h2>Tipos de Membresía</h2>
+                <div class="membresias-grid">
+                    <div class="membresia-card">
+                        <h3>Básica</h3>
+                        <p class="precio">$30/mes</p>
+                        <ul>
+                            <li>Acceso a área de pesas</li>
+                            <li>Horario regular</li>
+                        </ul>
+                    </div>
+                    <div class="membresia-card">
+                        <h3>Premium</h3>
+                        <p class="precio">$50/mes</p>
+                        <ul>
+                            <li>Acceso completo</li>
+                            <li>Clases grupales</li>
+                            <li>Acceso 24/7</li>
+                        </ul>
+                    </div>
+                    <div class="membresia-card">
+                        <h3>VIP</h3>
+                        <p class="precio">$80/mes</p>
+                        <ul>
+                            <li>Todos los beneficios Premium</li>
+                            <li>Entrenador personal</li>
+                            <li>Estacionamiento VIP</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Miembros -->
+        <section id="miembros" class="section">
+            <div class="container">
+                <h2>Gestión de Miembros</h2>
+                <div class="form-container">
+                    <h3>Agregar Nuevo Miembro</h3>
+                    <form id="form-miembro">
+                        <input type="text" id="nombre" placeholder="Nombre completo" required>
+                        <input type="email" id="email" placeholder="Email" required>
+                        <input type="tel" id="telefono" placeholder="Teléfono">
+                        <select id="tipo-membresia" required>
+                            <option value="">Seleccionar membresía</option>
+                            <option value="basica">Básica ($30)</option>
+                            <option value="premium">Premium ($50)</option>
+                            <option value="vip">VIP ($80)</option>
+                        </select>
+                        <button type="submit">Agregar Miembro</button>
+                    </form>
+                </div>
+                
+                <div class="lista-miembros">
+                    <h3>Lista de Miembros</h3>
+                    <table id="tabla-miembros">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Membresía</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla">
+                            <!-- Los miembros se agregarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Pagos -->
+        <section id="pagos" class="section">
+            <div class="container">
+                <h2>Registro de Pagos</h2>
+                <div class="form-container">
+                    <h3>Registrar Pago</h3>
+                    <form id="form-pago">
+                        <select id="miembro-pago" required>
+                            <option value="">Seleccionar miembro</option>
+                        </select>
+                        <input type="number" id="monto" placeholder="Monto" required>
+                        <input type="date" id="fecha-pago" required>
+                        <button type="submit">Registrar Pago</button>
+                    </form>
+                </div>
+                
+                <div class="lista-pagos">
+                    <h3>Historial de Pagos</h3>
+                    <table id="tabla-pagos">
+                        <thead>
+                            <tr>
+                                <th>Miembro</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-pagos">
+                            <!-- Los pagos se agregarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FitLife Gym. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
